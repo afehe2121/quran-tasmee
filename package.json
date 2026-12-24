@@ -1,0 +1,42 @@
+{
+  "name": "quran-tasmee",
+  "version": "0.1.0",
+  "description": "Web Component for Quran recitation checking (tasmee') that runs speech recognition on the device.",
+  "type": "module",
+  "license": "MIT",
+  "main": "./dist/quran-tasmee.js",
+  "module": "./dist/quran-tasmee.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/quran-tasmee.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "NOTICE.md",
+    "THIRD_PARTY_LICENSES.md"
+  ],
+  "sideEffects": true,
+  "scripts": {
+    "dev": "vite --config vite.demo.config.ts",
+    "build": "npm run build:lib && npm run build:demo",
+    "build:lib": "vite build && node scripts/copy-ort.mjs && tsc -p tsconfig.build.json",
+    "build:demo": "vite build --config vite.demo.config.ts && node scripts/copy-ort-demo.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm run test && npm run build"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "4.3.2",
+    "onnxruntime-web": "1.31.0-dev.20260914-8d85527a0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vite": "^7.1.0",
+    "vitest": "^3.2.4"
+  }
+}

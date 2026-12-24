@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>تسميع القرآن - تجربة</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>تسميع القرآن</h1>
+      <p class="note">التعرف على الكلام يتم على جهازك. أول مرة يتم تحميل النموذج (نحو 80 ميجابايت).</p>
+      <p class="note warn">هذه التجربة تتحقق من الكلمات فقط، ولا تقيّم التجويد أو التشكيل.</p>
+    </header>
+    <main>
+      <section class="controls">
+        <label>السورة <select id="surah"></select></label>
+        <label>من آية <input id="from" type="number" min="1" value="1" /></label>
+        <label>إلى آية <input id="to" type="number" min="1" value="7" /></label>
+        <label>الوضع
+          <select id="mode">
+            <option value="hide">إخفاء الكلمات</option>
+            <option value="show">إظهار الكلمات</option>
+          </select>
+        </label>
+      </section>
+      <quran-tasmee id="tasmee" surah="1" from-ayah="1" to-ayah="7" mode="hide"></quran-tasmee>
+      <section class="progress" id="progress" hidden>
+        <p id="progress-text"></p>
+        <progress id="progress-bar" max="100" value="0"></progress>
+      </section>
+      <section class="log" aria-live="polite">
+        <h2>آخر الأحداث</h2>
+        <ul id="log"></ul>
+      </section>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
